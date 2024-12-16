@@ -35,13 +35,41 @@ Les paquets ICMP sont échangés avec succès (latence basse, sans pertes).
 
 
 ***
+### **Links vers `blog.woodytoys.lab` et le `www.woodytoys.lab` :**
 
+![image](https://github.com/user-attachments/assets/94c7a1c2-18c0-4b8e-bb9a-c60bb926f783)
+![image](https://github.com/user-attachments/assets/223f4f55-8ac9-4932-91b4-b22b544f1b5f)
+
+Je remarque qu’il y a un souci ici : les liens vers `http://blog.woodytoys.lab` et `http://www.woodytoys.lab` redirigent tous deux vers la même page, celle de `www`.
+
+
+***
+### **Exécution de la commande `apache2ctl -S` :**
+
+![image](https://github.com/user-attachments/assets/292d9065-bc4e-447d-be40-ed5665e9ca86)
+
+
+Je remarque que blog est configuré sur le `port 8000`, j'essaie de `links http://blog.woodytoys.lab:8000`, ce qui m'amène sur la page du blog !
 
 
 # Description du problème
 ***
- 
+
+Mauvaise configuration dans apache :
+
+- Le DNS résout correctement `blog.woodytoys.lab` et `www.woodytoys.lab`, mais le serveur web ne traite pas correctement les requêtes en raison de la configuration des ports.
+
+- Le `VirtualHost` pour `blog.woodytoys.lab` est configuré sur le `port 8000` au lieu du `port 80`, comme la plus part des rêquetes arrivaient sur le `port 80`, elles étaient traitées par le `Virtual Host` principal` www.woodytoys.lab`, entrainant une redirection incorrecte.
 
 # Proposition de solution
 ***
+
+Il faut modifier le port dans le `VirtualHost `du blog. `8000 ` par : `80`.
+   
+
+# Vérification de la solution
+
+`commande : links http://blog.woodytoys.lab`
+
+![image](https://github.com/user-attachments/assets/549a9e2b-905b-4cac-a2eb-407087d0c261)
 
